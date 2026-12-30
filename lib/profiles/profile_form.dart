@@ -12,6 +12,7 @@ import '../theme/palettes.dart';
 import '../tracking/motion_tracker.dart';
 import '../widgets/chunky_button.dart';
 import '../widgets/emoji.dart';
+import '../widgets/watch.dart';
 import 'accent_sheet.dart';
 import 'emoji_sheet.dart';
 import 'profile_look.dart';
@@ -152,153 +153,202 @@ class _ProfileFormState extends State<ProfileForm> {
           ),
         ],
       ),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            Center(
-              child: Semantics(
-                button: true,
-                label: l10n.changeEmoji,
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: _changeFace,
-                  child: CircleAvatar(
-                    radius: 52,
-                    backgroundColor: Theme.of(context)
-                        .colorScheme
-                        .primaryContainer,
-                    child: Emoji(_face, size: 56),
+      body: SafeArea(
+        child: Form(
+          key: _formKey,
+          child: ListView(
+            padding: const EdgeInsets.all(20),
+            children: [
+              Center(
+                child: Semantics(
+                  button: true,
+                  label: l10n.changeEmoji,
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: _changeFace,
+                    child: CircleAvatar(
+                      radius: 52,
+                      backgroundColor: Theme.of(context)
+                          .colorScheme
+                          .primaryContainer,
+                      child: Emoji(_face, size: 56),
+                    ),
                   ),
                 ),
               ),
-            ),
-            TextButton(onPressed: _changeFace, child: Text(l10n.changeEmoji)),
-            if (_isCustom) ...[
-              TextFormField(
-                controller: _name,
-                maxLength: 24,
-                textCapitalization: TextCapitalization.words,
-                decoration: InputDecoration(
-                  labelText: l10n.profileName,
-                  border: const OutlineInputBorder(),
+              TextButton(onPressed: _changeFace, child: Text(l10n.changeEmoji)),
+              if (_isCustom) ...[
+                TextFormField(
+                  controller: _name,
+                  maxLength: 24,
+                  textCapitalization: TextCapitalization.words,
+                  decoration: InputDecoration(
+                    labelText: l10n.profileName,
+                    border: const OutlineInputBorder(),
+                  ),
+                  validator: (v) =>
+                      v == null || v.trim().isEmpty ? l10n.nameRequired : null,
                 ),
-                validator: (v) =>
-                    v == null || v.trim().isEmpty ? l10n.nameRequired : null,
+                _heading(context, l10n.howToTrack),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final (tracking, label) in [
+                      (Tracking.timer, l10n.trackTimer),
+                      (Tracking.steps, l10n.trackSteps),
+                      (Tracking.checkIn, l10n.trackCheckIn),
+                      (Tracking.counter, l10n.trackCounter),
+                    ])
+                      ChoiceChip(
+                        label: Text(label),
+                        selected: tracking == _tracking,
+                        onSelected: existing == null
+                            ? (_) => setState(() => _tracking = tracking)
+                            : null,
+                      ),
+                  ],
+                ),
+                Text(l10n.trackingFixed),
+              ],
+              if (goalLabel != null) ...[
+                const SizedBox(height: 20),
+                TextFormField(
+                  controller: _goal,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: InputDecoration(
+                    labelText: goalLabel,
+                    border: const OutlineInputBorder(),
+                  ),
+                  validator: (v) {
+                    if (v == null || v.isEmpty) return null;
+                    final goal = int.tryParse(v);
+                    return goal == null || goal < 1 || goal > 100000
+                        ? l10n.goalInvalid
+                        : null;
+                  },
+                ),
+              ],
+              _heading(context, l10n.daysTarget),
+              Slider(
+                value: _days.toDouble(),
+                min: 1,
+                max: 7,
+                divisions: 6,
+                label: l10n.weeklyTarget(_days),
+                semanticFormatterCallback: (v) => l10n.weeklyTarget(v.round()),
+                onChanged: (v) => setState(() => _days = v.round()),
               ),
-              _heading(context, l10n.howToTrack),
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final (tracking, label) in [
-                    (Tracking.timer, l10n.trackTimer),
-                    (Tracking.steps, l10n.trackSteps),
-                    (Tracking.checkIn, l10n.trackCheckIn),
-                    (Tracking.counter, l10n.trackCounter),
-                  ])
-                    ChoiceChip(
-                      label: Text(label),
-                      selected: tracking == _tracking,
-                      onSelected: existing == null
-                          ? (_) => setState(() => _tracking = tracking)
-                          : null,
-                    ),
-                ],
-              ),
-              Text(l10n.trackingFixed),
-            ],
-            if (goalLabel != null) ...[
+              Text(l10n.weeklyTarget(_days), textAlign: TextAlign.center),
+              if (existing?.kind == ProfileKind.office) ...[
+                _heading(context, l10n.weeklyOffDays),
+                _weekdays(
+                  _weeklyOff,
+                  (mask) => setState(() => _weeklyOff = mask),
+                ),
+                const SizedBox(height: 20),
+                TextFormField(
+                  controller: _attendance,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: InputDecoration(
+                    labelText: l10n.attendanceTarget,
+                    border: const OutlineInputBorder(),
+                  ),
+                  validator: (v) {
+                    if (v == null || v.isEmpty) return null;
+                    final percent = int.tryParse(v);
+                    return percent == null || percent < 1 || percent > 100
+                        ? l10n.percentInvalid
+                        : null;
+                  },
+                ),
+              ],
               const SizedBox(height: 20),
-              TextFormField(
-                controller: _goal,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: InputDecoration(
-                  labelText: goalLabel,
-                  border: const OutlineInputBorder(),
-                ),
-                validator: (v) {
-                  if (v == null || v.isEmpty) return null;
-                  final goal = int.tryParse(v);
-                  return goal == null || goal < 1 || goal > 100000
-                      ? l10n.goalInvalid
-                      : null;
-                },
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.reminder),
+                subtitle: Text(switch (_reminderAt) {
+                  null => l10n.reminderOff,
+                  final at => l10n.reminderTime(
+                    TimeOfDay(hour: at ~/ 60, minute: at % 60).format(context),
+                  ),
+                }),
+                value: _reminderAt != null,
+                onChanged: _changeReminder,
               ),
+              if (_reminderAt != null) ...[
+                Text(l10n.reminderDays),
+                _weekdays(
+                  _reminderDays,
+                  (mask) => setState(() => _reminderDays = mask),
+                ),
+              ],
+              if (existing != null) _position(context, existing.id),
+              const SizedBox(height: 28),
+              ChunkyButton(
+                label: l10n.save,
+                icon: Icons.check_rounded,
+                onTap: _save,
+              ),
+              if (existing != null && _isCustom)
+                TextButton(
+                  style: TextButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.error,
+                  ),
+                  onPressed: () => _delete(existing),
+                  child: Text(l10n.deleteProfile),
+                ),
             ],
-            _heading(context, l10n.daysTarget),
-            Slider(
-              value: _days.toDouble(),
-              min: 1,
-              max: 7,
-              divisions: 6,
-              label: l10n.weeklyTarget(_days),
-              semanticFormatterCallback: (v) => l10n.weeklyTarget(v.round()),
-              onChanged: (v) => setState(() => _days = v.round()),
-            ),
-            Text(l10n.weeklyTarget(_days), textAlign: TextAlign.center),
-            if (existing?.kind == ProfileKind.office) ...[
-              _heading(context, l10n.weeklyOffDays),
-              _weekdays(
-                _weeklyOff,
-                (mask) => setState(() => _weeklyOff = mask),
-              ),
-              const SizedBox(height: 20),
-              TextFormField(
-                controller: _attendance,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: InputDecoration(
-                  labelText: l10n.attendanceTarget,
-                  border: const OutlineInputBorder(),
-                ),
-                validator: (v) {
-                  if (v == null || v.isEmpty) return null;
-                  final percent = int.tryParse(v);
-                  return percent == null || percent < 1 || percent > 100
-                      ? l10n.percentInvalid
-                      : null;
-                },
-              ),
-            ],
-            const SizedBox(height: 20),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.reminder),
-              subtitle: Text(switch (_reminderAt) {
-                null => l10n.reminderOff,
-                final at => l10n.reminderTime(
-                  TimeOfDay(hour: at ~/ 60, minute: at % 60).format(context),
-                ),
-              }),
-              value: _reminderAt != null,
-              onChanged: _changeReminder,
-            ),
-            if (_reminderAt != null) ...[
-              Text(l10n.reminderDays),
-              _weekdays(
-                _reminderDays,
-                (mask) => setState(() => _reminderDays = mask),
-              ),
-            ],
-            const SizedBox(height: 28),
-            ChunkyButton(
-              label: l10n.save,
-              icon: Icons.check_rounded,
-              onTap: _save,
-            ),
-            if (existing != null && _isCustom)
-              TextButton(
-                style: TextButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.error,
-                ),
-                onPressed: () => _delete(existing),
-                child: Text(l10n.deleteProfile),
-              ),
-          ],
+          ),
         ),
       ),
+    );
+  }
+
+  /// The same as holding and dragging in the strip, for anyone who can't drag.
+  Widget _position(BuildContext context, int id) {
+    final l10n = AppLocalizations.of(context);
+    return Watch(
+      key: const ValueKey('position'),
+      stream: widget.db.watchProfiles,
+      builder: (context, profiles) {
+        final index = profiles.all.indexWhere((p) => p.id == id);
+        final last = profiles.all.length - 1;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _heading(context, l10n.profilePosition),
+            Row(
+              children: [
+                IconButton.filledTonal(
+                  tooltip: l10n.moveEarlier,
+                  onPressed: index <= 0
+                      ? null
+                      : () => widget.db.moveProfile(id, -1),
+                  icon: const Icon(Icons.arrow_back_rounded),
+                ),
+                Expanded(
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      l10n.progressOf(index + 1, last + 1),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+                IconButton.filledTonal(
+                  tooltip: l10n.moveLater,
+                  onPressed: index >= last
+                      ? null
+                      : () => widget.db.moveProfile(id, 1),
+                  icon: const Icon(Icons.arrow_forward_rounded),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
     );
   }
 

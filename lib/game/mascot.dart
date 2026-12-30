@@ -132,7 +132,6 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
       ..clearSnackBars()
       ..showSnackBar(
         SnackBar(
-          duration: const Duration(seconds: 2),
           content: Text(
             '${widget.emoji} ${widget.mood.words(AppLocalizations.of(context))}',
           ),

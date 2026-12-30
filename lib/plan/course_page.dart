@@ -25,12 +25,14 @@ class CoursePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(course.title)),
-    body: StreamBuilder(
-      stream: db.watchEnrolment(course.key),
-      builder: (context, snapshot) =>
-          snapshot.connectionState == ConnectionState.waiting
-          ? const SizedBox.shrink()
-          : _body(context, snapshot.data?.nextDay),
+    body: SafeArea(
+      child: StreamBuilder(
+        stream: db.watchEnrolment(course.key),
+        builder: (context, snapshot) =>
+            snapshot.connectionState == ConnectionState.waiting
+            ? const SizedBox.shrink()
+            : _body(context, snapshot.data?.nextDay),
+      ),
     ),
   );
 

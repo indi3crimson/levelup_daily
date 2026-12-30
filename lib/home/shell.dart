@@ -169,7 +169,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     setState(() => _bursts++);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        duration: const Duration(seconds: 5),
+        duration: const Duration(seconds: 10),
+        showCloseIcon: true,
         content: Text(news.take(4).join('\n')),
       ),
     );
@@ -226,21 +227,26 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     return Confetti(
       bursts: _bursts,
       child: Scaffold(
-        body: switch (_tab) {
-          0 => HomeScreen(
-            db: db,
-            profiles: widget.profiles,
-            game: game,
-            runs: _runs,
-          ),
-          1 => PlanScreen(
-            db: db,
-            runs: _runs,
-            profiles: widget.profiles.all,
-            progress: game.records.courses,
-          ),
-          _ => DashboardScreen(db: db, game: game),
-        },
+        body: // The tabs handle the top, and the bar below handles the bottom.
+        SafeArea(
+          top: false,
+          bottom: false,
+          child: switch (_tab) {
+            0 => HomeScreen(
+              db: db,
+              profiles: widget.profiles,
+              game: game,
+              runs: _runs,
+            ),
+            1 => PlanScreen(
+              db: db,
+              runs: _runs,
+              profiles: widget.profiles.all,
+              progress: game.records.courses,
+            ),
+            _ => DashboardScreen(db: db, game: game),
+          },
+        ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _tab,
           onDestinationSelected: (tab) => setState(() => _tab = tab),

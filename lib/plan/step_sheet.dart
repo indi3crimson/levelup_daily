@@ -6,6 +6,7 @@ import '../profiles/emoji_sheet.dart';
 import '../profiles/profile_look.dart';
 import '../widgets/chunky_button.dart';
 import '../widgets/emoji.dart';
+import '../widgets/sheet.dart';
 import 'courses.dart' show minutesText;
 import 'routine.dart';
 
@@ -15,13 +16,7 @@ Future<RoutineStep?> showStepSheet(
   BuildContext context,
   RoutineStep? step,
   List<Profile> profiles,
-) => showModalBottomSheet<RoutineStep>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  showDragHandle: true,
-  builder: (_) => _StepSheet(step, profiles),
-);
+) => showAppSheet<RoutineStep>(context, (_) => _StepSheet(step, profiles));
 
 class _StepSheet extends StatefulWidget {
   const _StepSheet(this.step, this.profiles);

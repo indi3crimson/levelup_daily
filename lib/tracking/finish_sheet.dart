@@ -5,6 +5,8 @@ import '../data/database.dart';
 import '../l10n/app_localizations.dart';
 import '../settings/settings_scope.dart';
 import '../widgets/chunky_button.dart';
+import '../widgets/confirm.dart';
+import '../widgets/sheet.dart';
 import 'motion_tracker.dart';
 
 Future<void> showFinishSheet(
@@ -12,12 +14,9 @@ Future<void> showFinishSheet(
   AppDatabase db,
   Profile profile,
   Session session,
-) => showModalBottomSheet(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  showDragHandle: true,
-  builder: (_) => _FinishSheet(db, profile, session, DateTime.now()),
+) => showAppSheet(
+  context,
+  (_) => _FinishSheet(db, profile, session, DateTime.now()),
 );
 
 class _FinishSheet extends StatefulWidget {
@@ -87,6 +86,14 @@ class _FinishSheetState extends State<_FinishSheet> {
   }
 
   Future<void> _discard() async {
+    final l10n = AppLocalizations.of(context);
+    final sure = await confirm(
+      context,
+      title: l10n.discardSession,
+      body: l10n.discardSessionBody,
+      action: l10n.discardRoutine,
+    );
+    if (!sure) return;
     final id = widget.session.id;
     if (widget.profile.wantsMotion) {
       await MotionTracker.stop();
@@ -159,6 +166,7 @@ class _FinishSheetState extends State<_FinishSheet> {
             onPressed: () => Navigator.pop(context),
             child: Text(l10n.keepGoing),
           ),
+          const SizedBox(height: 8),
           TextButton(
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(context).colorScheme.error,

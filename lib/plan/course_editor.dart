@@ -100,67 +100,70 @@ class _CourseEditorState extends State<CourseEditor> {
           onTap: _save,
         ),
       ),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                IconButton.filledTonal(
-                  tooltip: l10n.changeEmoji,
-                  onPressed: () async {
-                    final emoji = await showEmojiSheet(context, _emoji);
-                    if (emoji != null) setState(() => _emoji = emoji);
-                  },
-                  icon: Emoji(_emoji, size: 30),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: TextFormField(
-                    controller: _name,
-                    maxLength: 32,
-                    textCapitalization: TextCapitalization.sentences,
-                    decoration: InputDecoration(
-                      labelText: l10n.courseName,
-                      border: const OutlineInputBorder(),
+      body: SafeArea(
+        child: Form(
+          key: _formKey,
+          child: ListView(
+            padding: const EdgeInsets.all(20),
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  IconButton.filledTonal(
+                    tooltip: l10n.changeEmoji,
+                    onPressed: () async {
+                      final emoji = await showEmojiSheet(context, _emoji);
+                      if (emoji != null) setState(() => _emoji = emoji);
+                    },
+                    icon: Emoji(_emoji, size: 30),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TextFormField(
+                      controller: _name,
+                      maxLength: 32,
+                      textCapitalization: TextCapitalization.sentences,
+                      decoration: InputDecoration(
+                        labelText: l10n.courseName,
+                        border: const OutlineInputBorder(),
+                      ),
+                      validator: (v) => v == null || v.trim().isEmpty
+                          ? l10n.nameRequired
+                          : null,
                     ),
-                    validator: (v) => v == null || v.trim().isEmpty
-                        ? l10n.nameRequired
-                        : null,
                   ),
-                ),
-              ],
-            ),
-            for (final (w, week) in _weeks.indexed) _weekCard(context, w, week),
-            Wrap(
-              spacing: 12,
-              children: [
-                OutlinedButton.icon(
-                  onPressed: () => setState(() => _weeks.add([])),
-                  icon: const Icon(Icons.add_rounded),
-                  label: Text(l10n.addWeek),
-                ),
-                if (_weeks.isNotEmpty)
-                  OutlinedButton.icon(
-                    onPressed: () =>
-                        setState(() => _weeks.add([..._weeks.last])),
-                    icon: const Icon(Icons.copy_rounded),
-                    label: Text(l10n.copyWeek),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            if (widget.existing case final existing?)
-              TextButton(
-                style: TextButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.error,
-                ),
-                onPressed: () => _delete(existing),
-                child: Text(l10n.deleteCourse),
+                ],
               ),
-          ],
+              for (final (w, week) in _weeks.indexed)
+                _weekCard(context, w, week),
+              Wrap(
+                spacing: 12,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () => setState(() => _weeks.add([])),
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(l10n.addWeek),
+                  ),
+                  if (_weeks.isNotEmpty)
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          setState(() => _weeks.add([..._weeks.last])),
+                      icon: const Icon(Icons.copy_rounded),
+                      label: Text(l10n.copyWeek),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              if (widget.existing case final existing?)
+                TextButton(
+                  style: TextButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.error,
+                  ),
+                  onPressed: () => _delete(existing),
+                  child: Text(l10n.deleteCourse),
+                ),
+            ],
+          ),
         ),
       ),
     );

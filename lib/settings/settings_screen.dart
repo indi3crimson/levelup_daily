@@ -95,111 +95,114 @@ class SettingsScreen extends StatelessWidget {
     void change(SettingsCompanion changes) => db.changeSettings(changes);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settings)),
-      body: ListView(
-        children: [
-          SwitchListTile(
-            title: Text(l10n.settingMiles),
-            value: settings.miles,
-            onChanged: (on) => change(SettingsCompanion(miles: Value(on))),
-          ),
-          SwitchListTile(
-            title: Text(l10n.settingAutoPause),
-            subtitle: Text(l10n.settingAutoPauseHint),
-            value: settings.autoPause,
-            onChanged: (on) => change(SettingsCompanion(autoPause: Value(on))),
-          ),
-          SwitchListTile(
-            title: Text(l10n.settingVoice),
-            subtitle: Text(l10n.settingVoiceHint),
-            value: settings.voice,
-            onChanged: (on) => change(SettingsCompanion(voice: Value(on))),
-          ),
-          ListTile(
-            title: Text(l10n.settingWeight),
-            subtitle: Text(l10n.settingWeightHint),
-            trailing: Text(switch (settings.weightKg) {
-              final kg? => l10n.weightValue(kg.toStringAsFixed(1)),
-              null => l10n.notSet,
-            }),
-            onTap: () async {
-              final answer = await _askNumber(
-                context,
-                label: l10n.weightKg,
-                current: settings.weightKg?.toStringAsFixed(1),
-                min: 20,
-                max: 300,
-              );
-              if (answer != null) {
-                change(SettingsCompanion(weightKg: Value(answer.$1)));
-              }
-            },
-          ),
-          ListTile(
-            title: Text(l10n.settingStride),
-            subtitle: Text(
-              stride == null
-                  ? l10n.settingStrideHint
-                  : '${l10n.settingStrideHint} '
-                        '${l10n.strideFromGps((stride * 100).round())}',
+      body: SafeArea(
+        child: ListView(
+          children: [
+            SwitchListTile(
+              title: Text(l10n.settingMiles),
+              value: settings.miles,
+              onChanged: (on) => change(SettingsCompanion(miles: Value(on))),
             ),
-            trailing: Text(switch (settings.strideMetres) {
-              final m? => l10n.strideValue((m * 100).round()),
-              null => l10n.notSet,
-            }),
-            onTap: () async {
-              final metres = settings.strideMetres ?? stride;
-              final answer = await _askNumber(
-                context,
-                label: l10n.strideCm,
-                current: metres == null ? null : '${(metres * 100).round()}',
-                min: 30,
-                max: 200,
-              );
-              if (answer != null) {
-                change(
-                  SettingsCompanion(
-                    strideMetres: Value(switch (answer.$1) {
-                      final cm? => cm / 100,
-                      null => null,
-                    }),
-                  ),
+            SwitchListTile(
+              title: Text(l10n.settingAutoPause),
+              subtitle: Text(l10n.settingAutoPauseHint),
+              value: settings.autoPause,
+              onChanged: (on) =>
+                  change(SettingsCompanion(autoPause: Value(on))),
+            ),
+            SwitchListTile(
+              title: Text(l10n.settingVoice),
+              subtitle: Text(l10n.settingVoiceHint),
+              value: settings.voice,
+              onChanged: (on) => change(SettingsCompanion(voice: Value(on))),
+            ),
+            ListTile(
+              title: Text(l10n.settingWeight),
+              subtitle: Text(l10n.settingWeightHint),
+              trailing: Text(switch (settings.weightKg) {
+                final kg? => l10n.weightValue(kg.toStringAsFixed(1)),
+                null => l10n.notSet,
+              }),
+              onTap: () async {
+                final answer = await _askNumber(
+                  context,
+                  label: l10n.weightKg,
+                  current: settings.weightKg?.toStringAsFixed(1),
+                  min: 20,
+                  max: 300,
                 );
-              }
-            },
-          ),
-          SwitchListTile(
-            title: Text(l10n.settingHealth),
-            subtitle: Text(l10n.settingHealthHint),
-            value: settings.healthSync,
-            onChanged: (on) => _setHealth(context, on),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.save_alt_rounded),
-            title: Text(l10n.backupExport),
-            subtitle: Text(l10n.backupExportHint),
-            onTap: () => _export(context),
-          ),
-          ListTile(
-            leading: const Icon(Icons.restore_rounded),
-            title: Text(l10n.backupImport),
-            onTap: () => _import(context),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.lock_rounded),
-            title: Text(l10n.privacy),
-            subtitle: Text(l10n.privacyBody),
-          ),
-          ListTile(
-            leading: const Icon(Icons.description_rounded),
-            title: Text(l10n.licences),
-            onTap: () => showLicensePage(
-              context: context,
-              applicationName: l10n.appTitle,
+                if (answer != null) {
+                  change(SettingsCompanion(weightKg: Value(answer.$1)));
+                }
+              },
             ),
-          ),
-        ],
+            ListTile(
+              title: Text(l10n.settingStride),
+              subtitle: Text(
+                stride == null
+                    ? l10n.settingStrideHint
+                    : '${l10n.settingStrideHint} '
+                          '${l10n.strideFromGps((stride * 100).round())}',
+              ),
+              trailing: Text(switch (settings.strideMetres) {
+                final m? => l10n.strideValue((m * 100).round()),
+                null => l10n.notSet,
+              }),
+              onTap: () async {
+                final metres = settings.strideMetres ?? stride;
+                final answer = await _askNumber(
+                  context,
+                  label: l10n.strideCm,
+                  current: metres == null ? null : '${(metres * 100).round()}',
+                  min: 30,
+                  max: 200,
+                );
+                if (answer != null) {
+                  change(
+                    SettingsCompanion(
+                      strideMetres: Value(switch (answer.$1) {
+                        final cm? => cm / 100,
+                        null => null,
+                      }),
+                    ),
+                  );
+                }
+              },
+            ),
+            SwitchListTile(
+              title: Text(l10n.settingHealth),
+              subtitle: Text(l10n.settingHealthHint),
+              value: settings.healthSync,
+              onChanged: (on) => _setHealth(context, on),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.save_alt_rounded),
+              title: Text(l10n.backupExport),
+              subtitle: Text(l10n.backupExportHint),
+              onTap: () => _export(context),
+            ),
+            ListTile(
+              leading: const Icon(Icons.restore_rounded),
+              title: Text(l10n.backupImport),
+              onTap: () => _import(context),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.lock_rounded),
+              title: Text(l10n.privacy),
+              subtitle: Text(l10n.privacyBody),
+            ),
+            ListTile(
+              leading: const Icon(Icons.description_rounded),
+              title: Text(l10n.licences),
+              onTap: () => showLicensePage(
+                context: context,
+                applicationName: l10n.appTitle,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -86,7 +86,9 @@ class Coach {
             movingTime(_session!, log, autoPause: settings.autoPause),
             asSpeed: profile.kind == ProfileKind.cycling,
           );
-          if (text != null) Device.speak(text);
+          if (text == null) return;
+          Device.vibrate(200);
+          Device.speak(text);
         });
   }
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/database.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/emoji.dart';
+import '../widgets/sheet.dart';
 import '../widgets/watch.dart';
 import 'course_editor.dart';
 import 'course_page.dart';
@@ -33,33 +34,30 @@ class PlanScreen extends StatelessWidget {
 
   Future<void> _newRoutine(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
-    final choice = await showModalBottomSheet<(Template?,)>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            ListTile(
-              title: Text(
-                l10n.startFrom,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
+    final choice = await showAppSheet<(Template?,)>(
+      context,
+      (context) => ListView(
+        shrinkWrap: true,
+        children: [
+          ListTile(
+            title: Text(
+              l10n.startFrom,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
+          ),
+          ListTile(
+            leading: const Emoji('✏️', size: 26),
+            title: Text(l10n.blankRoutine),
+            onTap: () => Navigator.pop(context, (null,)),
+          ),
+          for (final template in templates(l10n))
             ListTile(
-              leading: const Emoji('✏️', size: 26),
-              title: Text(l10n.blankRoutine),
-              onTap: () => Navigator.pop(context, (null,)),
+              leading: Emoji(template.emoji, size: 26),
+              title: Text(template.name),
+              subtitle: Text(routineSummary(template.blocks, l10n)),
+              onTap: () => Navigator.pop(context, (template,)),
             ),
-            for (final template in templates(l10n))
-              ListTile(
-                leading: Emoji(template.emoji, size: 26),
-                title: Text(template.name),
-                subtitle: Text(routineSummary(template.blocks, l10n)),
-                onTap: () => Navigator.pop(context, (template,)),
-              ),
-          ],
-        ),
+        ],
       ),
     );
     if (choice == null || !context.mounted) return;

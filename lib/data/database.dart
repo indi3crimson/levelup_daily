@@ -404,6 +404,24 @@ class AppDatabase extends _$AppDatabase {
     }
   });
 
+  /// Swaps the profile with the one [by] places away, if there is one.
+  Future<void> moveProfile(int id, int by) => transaction(() async {
+    final ids = [
+      for (final p
+          in await (select(profiles)..orderBy([
+                (p) => OrderingTerm.asc(p.sortOrder),
+                (p) => OrderingTerm.asc(p.id),
+              ]))
+              .get())
+        p.id,
+    ];
+    final from = ids.indexOf(id), to = from + by;
+    if (from < 0 || to < 0 || to >= ids.length) return;
+    ids[from] = ids[to];
+    ids[to] = id;
+    await reorderProfiles(ids);
+  });
+
   Future<void> updateProfile(int id, ProfilesCompanion changes) =>
       (update(profiles)..where((p) => p.id.equals(id))).write(changes);
 

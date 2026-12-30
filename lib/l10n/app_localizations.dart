@@ -2475,6 +2475,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Absent'**
   String get csvAbsent;
+
+  /// No description provided for @discardSessionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This throws away the session you\'re recording. It can\'t be undone.'**
+  String get discardSessionBody;
+
+  /// No description provided for @profilePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position in the profile strip'**
+  String get profilePosition;
+
+  /// No description provided for @moveEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Move earlier'**
+  String get moveEarlier;
+
+  /// No description provided for @moveLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Move later'**
+  String get moveLater;
+
+  /// No description provided for @chartNoSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'No bar selected'**
+  String get chartNoSelection;
 }
 
 class _AppLocalizationsDelegate

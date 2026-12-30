@@ -90,17 +90,19 @@ class _SessionPageState extends State<SessionPage> {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          RepaintBoundary(key: _card, child: _picture(context)),
-          const SizedBox(height: 20),
-          ChunkyButton(
-            label: l10n.share,
-            icon: Icons.share_rounded,
-            onTap: _share,
-          ),
-        ],
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            RepaintBoundary(key: _card, child: _picture(context)),
+            const SizedBox(height: 20),
+            ChunkyButton(
+              label: l10n.share,
+              icon: Icons.share_rounded,
+              onTap: _share,
+            ),
+          ],
+        ),
       ),
     );
   }

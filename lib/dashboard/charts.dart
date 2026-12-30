@@ -6,7 +6,9 @@ import '../game/rules.dart';
 import '../data/database.dart';
 import '../l10n/app_localizations.dart';
 
-/// Bars in one colour. Tapping one shows its value above the chart.
+/// Bars in one colour. Tapping or sliding along the chart shows a bar's value
+/// above it. The whole chart is one control, because a month's bars are far too
+/// thin to hit one by one.
 class BarChart extends StatefulWidget {
   const BarChart({
     super.key,
@@ -36,6 +38,54 @@ class _BarChartState extends State<BarChart> {
 
   int? _selected;
 
+  String _describe(int index) =>
+      AppLocalizations.of(context)
+          .chartBar(widget.names[index], widget.format(widget.values[index]));
+
+  /// Null at either end, so a screen reader knows there is nothing further.
+  int? _step(int by) {
+    final selected = _selected;
+    final next = selected == null
+        ? (by > 0 ? 0 : widget.values.length - 1)
+        : selected + by;
+    return next < 0 || next >= widget.values.length ? null : next;
+  }
+
+  void _select(int? index) => setState(() => _selected = index);
+
+  Widget _control(Widget child) {
+    final selected = _selected, next = _step(1), previous = _step(-1);
+    return Semantics(
+      slider: true,
+      label: widget.title,
+      value: selected == null
+          ? AppLocalizations.of(context).chartNoSelection
+          : _describe(selected),
+      increasedValue: next == null ? null : _describe(next),
+      decreasedValue: previous == null ? null : _describe(previous),
+      onIncrease: next == null ? null : () => _select(next),
+      onDecrease: previous == null ? null : () => _select(previous),
+      excludeSemantics: true,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final count = widget.values.length;
+          int at(Offset point) =>
+              (point.dx / box.maxWidth * count).floor().clamp(0, count - 1);
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapUp: (tap) {
+              final index = at(tap.localPosition);
+              _select(index == _selected ? null : index);
+            },
+            onHorizontalDragStart: (drag) => _select(at(drag.localPosition)),
+            onHorizontalDragUpdate: (drag) => _select(at(drag.localPosition)),
+            child: child,
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -51,10 +101,7 @@ class _BarChartState extends State<BarChart> {
               ? l10n.chartEmpty
               : selected == null
               ? ' '
-              : l10n.chartBar(
-                  widget.names[selected],
-                  widget.format(widget.values[selected]),
-                ),
+              : _describe(selected),
         ),
         const SizedBox(height: 4),
         Row(
@@ -68,14 +115,16 @@ class _BarChartState extends State<BarChart> {
                     bottom: BorderSide(color: scheme.outline),
                   ),
                 ),
-                child: SizedBox(
-                  height: _height,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (final (i, value) in widget.values.indexed)
-                        Expanded(child: _bar(context, l10n, i, value, top)),
-                    ],
+                child: _control(
+                  SizedBox(
+                    height: _height,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final (i, value) in widget.values.indexed)
+                          Expanded(child: _bar(context, i, value, top)),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -93,16 +142,27 @@ class _BarChartState extends State<BarChart> {
         ExcludeSemantics(
           child: Row(
             children: [
-              for (final label in widget.axisLabels)
-                Expanded(
-                  child: Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    softWrap: false,
-                    overflow: TextOverflow.visible,
-                    style: theme.textTheme.bodySmall,
+              Expanded(
+                // Bigger labels would run into each other. The picked bar's
+                // name is shown above the chart at full size.
+                child: MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.3,
+                  child: Row(
+                    children: [
+                      for (final label in widget.axisLabels)
+                        Expanded(
+                          child: Text(
+                            label,
+                            textAlign: TextAlign.center,
+                            softWrap: false,
+                            overflow: TextOverflow.visible,
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
+              ),
               // Lines the labels up with the bars beside the top value.
               if (top > 0)
                 Padding(
@@ -122,42 +182,23 @@ class _BarChartState extends State<BarChart> {
     );
   }
 
-  Widget _bar(
-    BuildContext context,
-    AppLocalizations l10n,
-    int index,
-    double value,
-    double top,
-  ) {
+  Widget _bar(BuildContext context, int index, double value, double top) {
     final scheme = Theme.of(context).colorScheme;
     final dim = _selected != null && _selected != index;
-    return Semantics(
-      label: l10n.chartBar(widget.names[index], widget.format(value)),
-      button: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () =>
-            setState(() => _selected = _selected == index ? null : index),
-        child: Align(
-          alignment: Alignment.bottomCenter,
-          child: AnimatedContainer(
-            duration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : const Duration(milliseconds: 350),
-            curve: Curves.easeOutCubic,
-            constraints: const BoxConstraints(maxWidth: 24),
-            margin: const EdgeInsets.symmetric(horizontal: 1),
-            // A small amount still has to be visible.
-            height: value == 0 ? 0 : max(3, (_height - 2) * value / top),
-            decoration: BoxDecoration(
-              color: dim
-                  ? scheme.primary.withValues(alpha: 0.4)
-                  : scheme.primary,
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(4),
-              ),
-            ),
-          ),
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: AnimatedContainer(
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic,
+        constraints: const BoxConstraints(maxWidth: 24),
+        margin: const EdgeInsets.symmetric(horizontal: 1),
+        // A small amount still has to be visible.
+        height: value == 0 ? 0 : max(3, (_height - 2) * value / top),
+        decoration: BoxDecoration(
+          color: dim ? scheme.primary.withValues(alpha: 0.4) : scheme.primary,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
         ),
       ),
     );
@@ -228,8 +269,8 @@ class ActivityCalendar extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          Row(
-            mainAxisSize: MainAxisSize.min,
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text('${l10n.less} '),
               for (var i = 0; i <= 4; i++)

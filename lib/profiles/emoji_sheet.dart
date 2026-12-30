@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
 import '../widgets/emoji.dart';
+import '../widgets/sheet.dart';
 
 const _suggested = [
   '🏃', '🚴', '🚶', '🏋️', '🧘', '🤸', '🏊', '🥾', //
@@ -26,13 +27,7 @@ bool isSingleEmoji(String text) =>
 
 /// Null when closed without choosing.
 Future<String?> showEmojiSheet(BuildContext context, String current) =>
-    showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (_) => _EmojiSheet(current),
-    );
+    showAppSheet<String>(context, (_) => _EmojiSheet(current));
 
 class _EmojiSheet extends StatefulWidget {
   const _EmojiSheet(this.current);

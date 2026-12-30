@@ -937,5 +937,10 @@
         "type": "int"
       }
     }
-  }
+  },
+  "discardSessionBody": "This throws away the session you're recording. It can't be undone.",
+  "profilePosition": "Position in the profile strip",
+  "moveEarlier": "Move earlier",
+  "moveLater": "Move later",
+  "chartNoSelection": "No bar selected"
 }

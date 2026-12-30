@@ -3,16 +3,11 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../theme/palettes.dart';
+import '../widgets/sheet.dart';
 
 /// Returns the chosen ARGB colour, or null when dismissed.
 Future<int?> showAccentSheet(BuildContext context, int current) =>
-    showModalBottomSheet<int>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (_) => _AccentSheet(current),
-    );
+    showAppSheet<int>(context, (_) => _AccentSheet(current));
 
 class _AccentSheet extends StatefulWidget {
   const _AccentSheet(this.current);

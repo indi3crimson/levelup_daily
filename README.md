@@ -40,3 +40,7 @@ fvm flutter gen-l10n
 ```
 
 Check a change with `fvm flutter analyze` and `fvm flutter test`.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The Nunito font has its own licence, in `assets/fonts/OFL.txt`.

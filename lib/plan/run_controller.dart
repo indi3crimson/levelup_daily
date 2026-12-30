@@ -187,7 +187,10 @@ class RunController extends ChangeNotifier {
           Duration(seconds: movingSeconds(now)),
           asSpeed: false,
         );
-        if (split != null) Device.speak(split);
+        if (split != null) {
+          Device.vibrate(200);
+          Device.speak(split);
+        }
       }
     }
     notifyListeners();

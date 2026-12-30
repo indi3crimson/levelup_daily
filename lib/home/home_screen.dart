@@ -78,7 +78,8 @@ class HomeScreen extends StatelessWidget {
           ),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.all(20),
+              // Narrow sides give each calendar day the 48 points a finger needs.
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
               children: [
                 ListenableBuilder(
                   listenable: runs,

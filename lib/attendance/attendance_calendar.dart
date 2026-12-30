@@ -3,8 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../data/database.dart';
-import '../l10n/app_localizations.dart';
 import '../device/device.dart';
+import '../l10n/app_localizations.dart';
+import '../widgets/sheet.dart';
 import 'attendance.dart';
 import 'attendance_csv.dart';
 import 'check_in_editor.dart';
@@ -207,31 +208,36 @@ class _AttendanceCalendarState extends State<AttendanceCalendar> {
       ),
       null => (Colors.transparent, scheme.onSurface, null, ''),
     };
-    return Padding(
-      padding: const EdgeInsets.all(2),
-      child: Semantics(
-        button: true,
-        label: '${DateFormat.MMMMd().format(day)} $label',
-        excludeSemantics: true,
+    return Semantics(
+      button: true,
+      label: '${DateFormat.MMMMd().format(day)} $label',
+      excludeSemantics: true,
+      onTap: () => _choose(day),
+      // Also catches taps in the gaps between days.
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: () => _choose(day),
-        child: Material(
-          color: color,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: key == dayKey(now)
-                ? BorderSide(color: scheme.primary, width: 3)
-                : BorderSide.none,
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => _choose(day),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Column(
-                children: [
-                  Text('${day.day}', style: TextStyle(color: onColor)),
-                  if (icon != null) Icon(icon, size: 16, color: onColor),
-                ],
+        child: Padding(
+          padding: const EdgeInsets.all(2),
+          child: Material(
+            color: color,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: key == dayKey(now)
+                  ? BorderSide(color: scheme.primary, width: 3)
+                  : BorderSide.none,
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => _choose(day),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  children: [
+                    Text('${day.day}', style: TextStyle(color: onColor)),
+                    if (icon != null) Icon(icon, size: 16, color: onColor),
+                  ],
+                ),
               ),
             ),
           ),
@@ -257,12 +263,9 @@ class _AttendanceCalendarState extends State<AttendanceCalendar> {
       );
     }
 
-    await showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => SingleChildScrollView(
+    await showAppSheet<void>(
+      context,
+      (context) => SingleChildScrollView(
         child: Column(
           children: [
             Text(

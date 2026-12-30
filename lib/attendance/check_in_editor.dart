@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../data/database.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/chunky_button.dart';
+import '../widgets/sheet.dart';
 
 /// Edits [session], or adds a missed check-in on [day] when it is null.
 Future<void> showCheckInEditor(
@@ -12,13 +13,7 @@ Future<void> showCheckInEditor(
   Profile profile, {
   required DateTime day,
   Session? session,
-}) => showModalBottomSheet(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  showDragHandle: true,
-  builder: (_) => _CheckInEditor(db, profile, day, session),
-);
+}) => showAppSheet(context, (_) => _CheckInEditor(db, profile, day, session));
 
 class _CheckInEditor extends StatefulWidget {
   const _CheckInEditor(this.db, this.profile, this.day, this.session);

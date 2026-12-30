@@ -126,68 +126,70 @@ class _RoutineEditorState extends State<RoutineEditor> {
           onTap: _save,
         ),
       ),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                IconButton.filledTonal(
-                  tooltip: l10n.changeEmoji,
-                  onPressed: () async {
-                    final emoji = await showEmojiSheet(context, _emoji);
-                    if (emoji != null) setState(() => _emoji = emoji);
-                  },
-                  icon: Emoji(_emoji, size: 30),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: TextFormField(
-                    controller: _name,
-                    maxLength: 32,
-                    textCapitalization: TextCapitalization.sentences,
-                    decoration: InputDecoration(
-                      labelText: l10n.routineName,
-                      border: const OutlineInputBorder(),
-                    ),
-                    validator: (v) => v == null || v.trim().isEmpty
-                        ? l10n.nameRequired
-                        : null,
+      body: SafeArea(
+        child: Form(
+          key: _formKey,
+          child: ListView(
+            padding: const EdgeInsets.all(20),
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  IconButton.filledTonal(
+                    tooltip: l10n.changeEmoji,
+                    onPressed: () async {
+                      final emoji = await showEmojiSheet(context, _emoji);
+                      if (emoji != null) setState(() => _emoji = emoji);
+                    },
+                    icon: Emoji(_emoji, size: 30),
                   ),
-                ),
-              ],
-            ),
-            for (final (index, block) in _blocks.indexed)
-              _blockCard(context, index, block),
-            Wrap(
-              spacing: 12,
-              children: [
-                OutlinedButton.icon(
-                  onPressed: () =>
-                      setState(() => _blocks.add((laps: 2, steps: const []))),
-                  icon: const Icon(Icons.repeat_rounded),
-                  label: Text(l10n.addLaps),
-                ),
-                OutlinedButton.icon(
-                  onPressed: () =>
-                      setState(() => _blocks.add((laps: 1, steps: const []))),
-                  icon: const Icon(Icons.add_rounded),
-                  label: Text(l10n.addSteps),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            if (widget.existing case final existing?)
-              TextButton(
-                style: TextButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.error,
-                ),
-                onPressed: () => _delete(existing),
-                child: Text(l10n.deleteRoutine),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TextFormField(
+                      controller: _name,
+                      maxLength: 32,
+                      textCapitalization: TextCapitalization.sentences,
+                      decoration: InputDecoration(
+                        labelText: l10n.routineName,
+                        border: const OutlineInputBorder(),
+                      ),
+                      validator: (v) => v == null || v.trim().isEmpty
+                          ? l10n.nameRequired
+                          : null,
+                    ),
+                  ),
+                ],
               ),
-          ],
+              for (final (index, block) in _blocks.indexed)
+                _blockCard(context, index, block),
+              Wrap(
+                spacing: 12,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () =>
+                        setState(() => _blocks.add((laps: 2, steps: const []))),
+                    icon: const Icon(Icons.repeat_rounded),
+                    label: Text(l10n.addLaps),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () =>
+                        setState(() => _blocks.add((laps: 1, steps: const []))),
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(l10n.addSteps),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              if (widget.existing case final existing?)
+                TextButton(
+                  style: TextButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.error,
+                  ),
+                  onPressed: () => _delete(existing),
+                  child: Text(l10n.deleteRoutine),
+                ),
+            ],
+          ),
         ),
       ),
     );

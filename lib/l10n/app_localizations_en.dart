@@ -1443,4 +1443,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get csvAbsent => 'Absent';
+
+  @override
+  String get discardSessionBody =>
+      'This throws away the session you\'re recording. It can\'t be undone.';
+
+  @override
+  String get profilePosition => 'Position in the profile strip';
+
+  @override
+  String get moveEarlier => 'Move earlier';
+
+  @override
+  String get moveLater => 'Move later';
+
+  @override
+  String get chartNoSelection => 'No bar selected';
 }
