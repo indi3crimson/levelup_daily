@@ -1,0 +1,941 @@
+{
+  "@@locale": "en",
+  "appTitle": "LevelUp Daily",
+  "profileJogging": "Jogging",
+  "profileCycling": "Bicycling",
+  "profileSports": "Any Sports",
+  "profileOffice": "Office",
+  "weeklyTarget": "{days, plural, =1{1 day a week} other{{days} days a week}}",
+  "@weeklyTarget": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "changeAccent": "Change colours",
+  "chooseAccent": "Choose your colours",
+  "customColour": "Mix your own",
+  "hue": "Colour",
+  "richness": "Richness",
+  "brightness": "Brightness",
+  "save": "Save",
+  "loadFailed": "Your profiles could not be opened. Close the app and try again.",
+  "start": "Start",
+  "pause": "Pause",
+  "resume": "Resume",
+  "finish": "Finish",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "undo": "Undo",
+  "keepGoing": "Keep going",
+  "finishTitle": "Finish this session?",
+  "saveSession": "Save session",
+  "discardSession": "Discard session",
+  "howDidItGo": "How did it go?",
+  "win": "Win",
+  "draw": "Draw",
+  "loss": "Loss",
+  "yourScore": "Your score",
+  "theirScore": "Their score",
+  "scorePair": "Enter both scores, or leave both empty.",
+  "alreadyRunning": "Finish your {name} session first.",
+  "@alreadyRunning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "runningNow": "{name} is running",
+  "@runningNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "open": "Open",
+  "winRate": "{rate}% won",
+  "@winRate": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsLogged": "{count, plural, =0{No sessions yet} =1{1 session} other{{count} sessions}}",
+  "@sessionsLogged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sportFootball": "Football",
+  "sportCricket": "Cricket",
+  "sportBadminton": "Badminton",
+  "sportTennis": "Tennis",
+  "sportBasketball": "Basketball",
+  "sportVolleyball": "Volleyball",
+  "sportTableTennis": "Table tennis",
+  "sportSwimming": "Swimming",
+  "sportOther": "Other",
+  "addOne": "Add one",
+  "removeOne": "Remove one",
+  "goalOf": "of {goal} today",
+  "@goalOf": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "today": "today",
+  "checkIn": "Check in",
+  "checkOut": "Check out",
+  "checkedInToday": "Done for today!",
+  "checkedInAt": "Checked in at {time}",
+  "@checkedInAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotCheckOut": "You didn't check out on {date}. When did you leave?",
+  "@forgotCheckOut": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setCheckOut": "Set check-out time",
+  "attendancePercent": "{percent}% attendance",
+  "@attendancePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "attendanceDays": "{attended} of {expected} days",
+  "@attendanceDays": {
+    "placeholders": {
+      "attended": {
+        "type": "int"
+      },
+      "expected": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursWorked": "{hours}h {minutes}m worked",
+  "@hoursWorked": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "dayPresent": "Present",
+  "dayLeave": "Leave",
+  "dayHoliday": "Holiday",
+  "dayWorkFromHome": "Work from home",
+  "dayWeeklyOff": "Weekly off",
+  "dayClear": "Clear mark",
+  "newProfile": "New profile",
+  "editProfile": "Edit profile",
+  "profileName": "Name",
+  "nameRequired": "Give your profile a name.",
+  "howToTrack": "What do you want to track?",
+  "trackSteps": "Steps",
+  "trackTimer": "Time",
+  "trackCheckIn": "Check-in",
+  "trackCounter": "Counter",
+  "trackingFixed": "This can't be changed after the profile is created.",
+  "goalSteps": "Steps a day (optional)",
+  "goalTimer": "Minutes a day (optional)",
+  "goalCounter": "Count a day (optional)",
+  "goalInvalid": "Enter a whole number from 1 to 100000.",
+  "daysTarget": "Weekly target",
+  "weeklyOffDays": "Weekly off days",
+  "deleteProfile": "Delete profile",
+  "deleteProfileBody": "This deletes {name} and everything recorded in it. It can't be undone.",
+  "@deleteProfileBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingChannel": "Session tracking",
+  "kilometres": "km",
+  "kmPerHour": "km/h",
+  "pacePerKm": "min per km",
+  "stepsUnit": "steps",
+  "noGpsSteps": "No GPS yet, so distance is estimated from your steps.",
+  "noGpsTimer": "No GPS yet, so only time is being recorded.",
+  "lastSession": "Last session",
+  "routeShape": "Shape of your route",
+  "minutesOf": "{done} of {goal} minutes today",
+  "@minutesOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "stepsOf": "{done} of {goal} steps today",
+  "@stepsOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "addCheckIn": "Add a check-in",
+  "editCheckIn": "Edit check-in",
+  "deleteCheckIn": "Delete check-in",
+  "deleteCheckInBody": "This removes the check-in and its hours. It can't be undone.",
+  "checkInTime": "Checked in",
+  "checkOutTime": "Checked out",
+  "notCheckedOut": "Not checked out",
+  "checkInFuture": "Times can't be in the future.",
+  "checkOutBeforeCheckIn": "Check-out must be after check-in.",
+  "checkInOverlap": "This overlaps another check-in.",
+  "tapDayHint": "Tap a day to edit its check-ins or mark it.",
+  "pickEmoji": "Pick an emoji",
+  "ownEmoji": "Or type your own",
+  "emojiInvalid": "Enter a single emoji.",
+  "changeEmoji": "Change emoji",
+  "attendanceTarget": "Monthly attendance target, % (optional)",
+  "percentInvalid": "Enter a whole number from 1 to 100.",
+  "reminder": "Daily reminder",
+  "reminderOff": "Off",
+  "reminderTime": "Remind me at {time}",
+  "@reminderTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderDays": "On these days",
+  "notificationsOff": "Notifications are off for this app. Turn them on in the phone's settings to get reminders.",
+  "miles": "mi",
+  "milesPerHour": "mph",
+  "pacePerMile": "min per mile",
+  "autoPaused": "Auto-paused. Standing still isn't counted.",
+  "caloriesUnit": "kcal (est.)",
+  "partOfRoutine": "{title} is running",
+  "@partOfRoutine": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "finishRoutineFirst": "Finish your routine first.",
+  "splitSpoken": "{distance}. Pace {pace}.",
+  "@splitSpoken": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "splitSpokenSpeed": "{distance}. Average speed {speed}.",
+  "@splitSpokenSpeed": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "spokenKm": "{count, plural, =1{1 kilometre} other{{count} kilometres}}",
+  "@spokenKm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spokenMiles": "{count, plural, =1{1 mile} other{{count} miles}}",
+  "@spokenMiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spokenPaceKm": "{minutes} {seconds} per kilometre",
+  "@spokenPaceKm": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "spokenPaceMile": "{minutes} {seconds} per mile",
+  "@spokenPaceMile": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "spokenKmh": "{speed} kilometres per hour",
+  "@spokenKmh": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "spokenMph": "{speed} miles per hour",
+  "@spokenMph": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "tabToday": "Today",
+  "tabPlan": "Plan",
+  "tabDashboard": "Dashboard",
+  "routines": "Routines",
+  "routinesEmpty": "Line up everything you do in one go, like your morning routine. Start it once and it guides you through.",
+  "newRoutine": "New routine",
+  "editRoutine": "Edit routine",
+  "blankRoutine": "Start from scratch",
+  "startFrom": "Start from",
+  "routineSummary": "{steps, plural, =1{1 step} other{{steps} steps}} · about {minutes} min",
+  "@routineSummary": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "routineSteps": "{steps, plural, =1{1 step} other{{steps} steps}}",
+  "@routineSteps": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "routineName": "Routine name",
+  "addStep": "Add step",
+  "addLaps": "Add laps",
+  "addSteps": "Add a one-time part",
+  "lapsBlock": "Repeat {laps} times",
+  "@lapsBlock": {
+    "placeholders": {
+      "laps": {
+        "type": "int"
+      }
+    }
+  },
+  "onceBlock": "Do once",
+  "moreLaps": "One more lap",
+  "fewerLaps": "One lap fewer",
+  "removeBlock": "Remove this part",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "stepName": "Step name",
+  "stepNameRequired": "Give this step a name.",
+  "howYouMove": "How do you move?",
+  "moveStill": "On the spot",
+  "moveWalk": "Walk",
+  "moveJog": "Jog",
+  "moveRunWalk": "Jog and walk",
+  "moveHint": "Walking and jogging are saved to Jogging, with distance and steps.",
+  "runWalkHint": "Jog until you're out of breath, tap to walk, then tap to jog again. Next ends the step.",
+  "stepEnds": "What ends this step?",
+  "endTap": "I tap Next",
+  "endTime": "Time",
+  "endDistance": "Distance",
+  "endReps": "Reps",
+  "amountMinutes": "Minutes",
+  "amountMetres": "Metres",
+  "amountReps": "Repetitions",
+  "amountInvalid": "Enter a number above 0.",
+  "countsTowards": "Counts towards",
+  "countsNowhere": "Nothing, just part of the routine",
+  "removeStep": "Remove step",
+  "done": "Done",
+  "needSteps": "Add at least one step first.",
+  "deleteRoutine": "Delete routine",
+  "deleteRoutineBody": "This deletes the routine {name}. Sessions you recorded with it stay.",
+  "@deleteRoutineBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "untilTap": "until you tap Next",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "metresShort": "{metres} m",
+  "@metresShort": {
+    "placeholders": {
+      "metres": {
+        "type": "int"
+      }
+    }
+  },
+  "repsShort": "{reps} reps",
+  "@repsShort": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "lapOf": "Lap {lap} of {laps}",
+  "@lapOf": {
+    "placeholders": {
+      "lap": {
+        "type": "int"
+      },
+      "laps": {
+        "type": "int"
+      }
+    }
+  },
+  "stepOf": "Step {step} of {steps}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "nextUp": "Next: {name}",
+  "@nextUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lastStep": "Last step. Finish strong!",
+  "next": "Next",
+  "jogNow": "Jog now",
+  "walkNow": "Walk now",
+  "jogging": "Jogging",
+  "jogTime": "{time} jogging so far",
+  "@jogTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "endRoutine": "End routine",
+  "endRoutineBody": "Save what you've done so far, or throw it away?",
+  "routineDone": "Routine done!",
+  "discardRoutine": "Discard",
+  "discardRoutineBody": "This throws away everything recorded in this run. It can't be undone.",
+  "totalTime": "Total time",
+  "speakMinutes": "{minutes, plural, =1{1 minute} other{{minutes} minutes}}",
+  "@speakMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "speakSeconds": "{seconds, plural, =1{1 second} other{{seconds} seconds}}",
+  "@speakSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "speakMetres": "{metres} metres",
+  "@speakMetres": {
+    "placeholders": {
+      "metres": {
+        "type": "int"
+      }
+    }
+  },
+  "templateMorning": "Morning at the park",
+  "templateIntervals": "Quick intervals",
+  "templateEvening": "Evening wind-down",
+  "stepPreWorkout": "Pre-workout drink",
+  "stepWalkPark": "Walk to the park",
+  "stepWarmUp": "Warm up",
+  "stepLap": "Jog and walk a lap",
+  "stepPushUps": "Bench push-ups",
+  "stepArms": "Arm rotations",
+  "stepDips": "Dips",
+  "stepStretch": "Stretch",
+  "stepMeditate": "Meditate",
+  "stepMouthOrgan": "Mouth organ",
+  "stepWalkHome": "Walk home",
+  "stepJog": "Jog",
+  "stepWalk": "Walk",
+  "stepFastJog": "Fast jog",
+  "stepCoolDown": "Cool-down walk",
+  "stepWarmUpWalk": "Warm-up walk",
+  "stepTidy": "Tidy up",
+  "stepRead": "Read",
+  "courses": "Training courses",
+  "newCourse": "Build your own course",
+  "editCourse": "Edit course",
+  "courseStartRunning": "Start Running",
+  "courseStartRunningAbout": "From the sofa to 30 minutes of jogging, by swapping walking for jogging a little more each week.",
+  "course5k": "First 5K",
+  "course5kAbout": "For when you can jog about 15 minutes. Easy runs, intervals and a longer run take you to 5 km.",
+  "course10k": "Build to 10K",
+  "course10kAbout": "For when you can jog 5 km. The long run grows slowly until you reach 10 km.",
+  "courseSafety": "Take a rest day between workouts, and repeat a week whenever it feels hard. Stop if you feel pain, dizziness or tightness in your chest. If you have a health condition or haven't exercised for a long time, talk to a doctor first.",
+  "courseLength": "{weeks, plural, =1{1 week} other{{weeks} weeks}} · {days} workouts",
+  "@courseLength": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "courseProgress": "Week {week}, workout {day}",
+  "@courseProgress": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "courseFinished": "Course finished!",
+  "weekN": "Week {week}",
+  "@weekN": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutN": "Workout {day}",
+  "@workoutN": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "startCourse": "Start this course",
+  "startWorkout": "Start workout",
+  "jumpHere": "Go to this week",
+  "leaveCourse": "Leave course",
+  "leaveCourseBody": "Your place in the course is lost. Recorded sessions stay.",
+  "workoutIntervals": "{reps} × {jog} min jog, {walk} min walk",
+  "@workoutIntervals": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "jog": {
+        "type": "String"
+      },
+      "walk": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutSteady": "{minutes} min steady jog",
+  "@workoutSteady": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutDistance": "{km} km jog",
+  "@workoutDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "courseName": "Course name",
+  "courseNeedsRoutines": "Create a routine first. Your course is built from your routines.",
+  "addWeek": "Add week",
+  "copyWeek": "Copy last week",
+  "removeWeek": "Remove week",
+  "addWorkout": "Add workout",
+  "courseNeedsWorkout": "Add at least one workout first.",
+  "deleteCourse": "Delete course",
+  "deleteCourseBody": "This deletes the course {name} and your place in it. Recorded sessions stay.",
+  "@deleteCourseBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routineRunning": "A routine is running. Finish it first.",
+  "levelN": "Level {level}",
+  "@levelN": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "xpToNext": "{xp} XP to level {level}",
+  "@xpToNext": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "streakWeeks": "{weeks, plural, =0{No streak yet} =1{1-week streak} other{{weeks}-week streak}}",
+  "@streakWeeks": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "weekProgress": "{done} of {target} days this week",
+  "@weekProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "weekOff": "Week off. Rest up!",
+  "mascotSleeping": "Zzz… wake me up with a session!",
+  "mascotIdle": "Ready when you are!",
+  "mascotRunning": "Go, go, go!",
+  "mascotPaused": "Taking a breather.",
+  "mascotHappy": "Goal smashed! See you next week.",
+  "mascotDone": "Nice work today!",
+  "mascotTap": "Say hello",
+  "questToday": "Today's quest",
+  "questWeek": "This week's quest",
+  "questXp": "+{xp} XP",
+  "@questXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "questTwentyMinutes": "Be active for 20 minutes",
+  "questThirtyMinutes": "Be active for 30 minutes",
+  "questTwoSessions": "Record 2 sessions",
+  "questTwoProfiles": "Use 2 different profiles",
+  "questFifteenInOne": "Go 15 minutes in one session",
+  "questFourDays": "Be active on 4 days",
+  "questTwoHours": "Be active for 120 minutes",
+  "questThreeProfiles": "Use 3 different profiles",
+  "questFiveDays": "Be active on 5 days",
+  "progressOf": "{done} of {target}",
+  "@progressOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "celebrateLevel": "Overall level {level}!",
+  "@celebrateLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "celebrateProfileLevel": "{name} reached level {level}!",
+  "@celebrateProfileLevel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "celebrateWeek": "{name}: weekly goal hit!",
+  "@celebrateWeek": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "celebrateQuest": "Quest done! +{xp} XP",
+  "@celebrateQuest": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "celebrateBadge": "New badge: {emoji} {name}",
+  "@celebrateBadge": {
+    "placeholders": {
+      "emoji": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "celebrateRecord": "New record for {name}!",
+  "@celebrateRecord": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeFirstStep": "First step",
+  "badgeLevel5": "Level 5",
+  "badgeLevel10": "Level 10",
+  "badgeLevel25": "Level 25",
+  "badgeStreak4": "4-week streak",
+  "badgeStreak12": "12-week streak",
+  "badgeStreak26": "Half-year streak",
+  "badgeRun5k": "5 km jog",
+  "badgeRun10k": "10 km jog",
+  "badgeDistance50": "50 km in total",
+  "badgeDistance250": "250 km in total",
+  "badgeQuests10": "10 quests",
+  "badgeQuests50": "50 quests",
+  "badgeWins10": "10 wins",
+  "badgeEarlyBird": "Early bird",
+  "badgeAllRounder": "4 profiles used",
+  "badgeRoutines10": "10 routines",
+  "badgeCourseDone": "Course finished",
+  "badgeLocked": "Not earned yet",
+  "badges": "Badges",
+  "allProfiles": "All",
+  "periodWeek": "Week",
+  "periodMonth": "Month",
+  "periodYear": "Year",
+  "previousPeriod": "Previous",
+  "nextPeriod": "Next",
+  "statActive": "Active time",
+  "statOffice": "Time at work",
+  "statDistance": "Distance",
+  "statDays": "Active days",
+  "statCalories": "Calories",
+  "statCount": "Total count",
+  "statWins": "Won",
+  "chartMinutes": "Active minutes",
+  "chartOffice": "Hours at work",
+  "chartCount": "Count",
+  "chartBar": "{label}: {value}",
+  "@chartBar": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "chartEmpty": "Nothing recorded in this period.",
+  "activityCalendar": "Last 16 weeks",
+  "activityCalendarLabel": "{days, plural, =1{1 active day} other{{days} active days}} in the last 16 weeks",
+  "@activityCalendarLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "less": "Less",
+  "more": "More",
+  "records": "Personal records",
+  "recordsEmpty": "Finish a session to set your first record.",
+  "recordDistance": "Longest distance",
+  "recordTime": "Longest time",
+  "recordKm": "Fastest 1 km",
+  "record5k": "Fastest 5 km",
+  "recordSteps": "Most steps",
+  "recordStreak": "Best streak",
+  "levels": "Levels and streaks",
+  "history": "History",
+  "historyEmpty": "Your finished sessions will appear here.",
+  "showAll": "Show all",
+  "deleteSession": "Delete session",
+  "deleteSessionBody": "This removes the session and the XP it earned. It can't be undone.",
+  "share": "Share",
+  "shareFailed": "The picture could not be shared.",
+  "shareText": "Tracked with LevelUp Daily",
+  "settings": "Settings",
+  "settingMiles": "Use miles",
+  "settingWeight": "Body weight",
+  "settingWeightHint": "Used only to estimate calories. It stays on this phone.",
+  "weightKg": "Weight in kg",
+  "weightValue": "{kg} kg",
+  "@weightValue": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "notSet": "Not set",
+  "clear": "Clear",
+  "settingStride": "Step length",
+  "settingStrideHint": "Used for distance when there is no GPS.",
+  "strideCm": "Step length in cm",
+  "strideValue": "{cm} cm",
+  "@strideValue": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "strideFromGps": "From your last GPS jogs it's about {cm} cm.",
+  "@strideFromGps": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "numberRange": "Enter a number from {min} to {max}.",
+  "@numberRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "settingAutoPause": "Auto-pause",
+  "settingAutoPauseHint": "Leaves out time you stand still while jogging or cycling with GPS.",
+  "settingVoice": "Spoken updates",
+  "settingVoiceHint": "Says each kilometre or mile, and each step of a routine.",
+  "settingHealth": "Health Connect",
+  "settingHealthHint": "Copies finished exercise sessions there. The app never reads your health data.",
+  "healthMissing": "Health Connect isn't available on this phone.",
+  "healthRefused": "Health Connect needs permission to save your sessions.",
+  "healthFailed": "Health Connect could not be opened. Try again later.",
+  "backupExport": "Save a backup file",
+  "backupExportHint": "Not encrypted. It includes your routes, so keep it somewhere private.",
+  "backupImport": "Restore from a file",
+  "backupSaved": "Backup saved.",
+  "backupImportBody": "This replaces everything in the app with the contents of the file. It can't be undone.",
+  "backupReplace": "Replace everything",
+  "backupRestored": "Backup restored.",
+  "backupInvalid": "This isn't a working LevelUp Daily backup. Nothing was changed.",
+  "backupTooNew": "This backup comes from a newer version of the app. Update the app first. Nothing was changed.",
+  "backupBusy": "Finish your running session or routine first.",
+  "fileFailed": "The file could not be opened or saved.",
+  "privacy": "Privacy",
+  "privacyBody": "Everything you record stays on this phone. The app has no account, no ads and no server. Location is used only while a session is running. A copy leaves the phone only when you share a picture, save a backup, export attendance or switch on Health Connect.",
+  "licences": "Open-source licences",
+  "reminderChannel": "Reminders",
+  "reminderBody": "Time for your next session!",
+  "reminderStreak": "{weeks, plural, =1{Keep your 1-week streak going!} other{Keep your {weeks}-week streak going!}}",
+  "@reminderStreak": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderCheckOut": "Still at work? Don't forget to check out.",
+  "targetMiss": "{days, plural, =0{You can't miss another day and still reach {target}% this month.} =1{You can miss 1 more day and still reach {target}% this month.} other{You can miss {days} more days and still reach {target}% this month.}}",
+  "@targetMiss": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "targetGone": "{target}% is out of reach this month. Best possible: {best}%.",
+  "exportAttendance": "Export this month",
+  "exportSaved": "Attendance saved.",
+  "csvDate": "Date",
+  "csvStatus": "Status",
+  "csvIn": "Check-in",
+  "csvOut": "Check-out",
+  "csvHours": "Hours",
+  "csvAbsent": "Absent",
+  "@targetGone": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "best": {
+        "type": "int"
+      }
+    }
+  }
+}

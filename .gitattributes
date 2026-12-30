@@ -1,0 +1,7 @@
+* text=auto
+*.bat text eol=crlf
+*.g.dart linguist-generated=true
+lib/l10n/app_localizations*.dart linguist-generated=true
+*.ttf binary
+*.png binary
+*.jar binary

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LevelUp Daily</string>
+    <string name="widget_label">Streak and quick start</string>
+    <string name="widget_open">Open</string>
+    <string name="health_privacy">LevelUp Daily and Health Connect\n\nIf you switch on Health Connect in the app\'s settings, LevelUp Daily copies your finished sessions there: the activity, its start and end time, distance, steps and estimated calories.\n\nThe app only writes. It never reads your health data.\n\nLevelUp Daily has no account and no server, so nothing is sent to us. Other apps can see these records only if you allow them to in Health Connect.\n\nYou can switch this off at any time in the app\'s settings or in Health Connect. Deleting a session in LevelUp Daily also deletes its copy while this is switched on.</string>
+</resources>
